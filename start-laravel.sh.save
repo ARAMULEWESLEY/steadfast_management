@@ -1,0 +1,25 @@
+#!/bin/bash
+
+# --- Stop any running containers and remove volumes (optional)
+echo "Stopping existing containers..."
+./vendor/bin/sail down -v
+
+# --- Build and start containers
+echo "Starting Laravel Sail..."
+./vendor/bin/sail up -d --build
+
+# --- Wait a few seconds for MySQL to be ready
+echo "Waiting for MySQL to start..."
+sleep 10
+
+# --- Run migrations
+echo "Running migrations..."
+./vendor/bin/sail artisan migrate
+
+# --- Start Vite for hot reload in the background
+echo "Starting Vite (frontend hot reload)..."
+./vendor/bin/sail npm run dev &
+
+# --- Open browser automatically
+APP_URL="http://localhost:8080"
+echo "Opening Laravel app in b
